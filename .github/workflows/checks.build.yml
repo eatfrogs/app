@@ -7,7 +7,7 @@ on:
 permissions: {}
 
 jobs:
-  check:
+  check-build:
     runs-on: ubuntu-24.04
 
     permissions:
