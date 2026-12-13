@@ -21,8 +21,8 @@
       "matchPackageNames": ["eatfrogs/*", "*/eatfrogs/*"]
     },
     {
-      "matchPackageNames": ["@vitejs/devtools*"],
-      "groupName": "Vite DevTools"
+      "matchPackageNames": ["vite", "@vitejs/devtools*"],
+      "groupName": "Vite and DevTools"
     }
   ],
   "vulnerabilityAlerts": {
