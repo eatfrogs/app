@@ -19,6 +19,10 @@
     {
       "minimumReleaseAge": "0 days",
       "matchPackageNames": ["eatfrogs/*", "*/eatfrogs/*"]
+    },
+    {
+      "matchPackageNames": ["@vitejs/devtools*"],
+      "groupName": "Vite DevTools"
     }
   ],
   "vulnerabilityAlerts": {
