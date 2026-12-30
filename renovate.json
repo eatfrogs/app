@@ -6,7 +6,8 @@
   "dependencyDashboard": {
     "enabled": true
   },
-  "dependencyDashboardApproval": true,
+  "dependencyDashboardApproval": false,
+  "automerge": true,
   "updatePinnedDependencies": true,
   "semanticCommits": "enabled",
   "prHourlyLimit": 1,
