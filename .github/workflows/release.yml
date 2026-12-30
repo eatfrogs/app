@@ -1,0 +1,35 @@
+name: release.yml
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  release-please:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      released: ${{ steps.meta.outputs.released }}
+      tag-name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: Generate GitHub App Token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_MANAGEMENT_GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_MANAGEMENT_GH_APP_PEM_FILE }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Release Please
+        id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
